@@ -3,30 +3,190 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Институт среднего профессионального образования СПбПУ">
-  <title>ИСПО СПбПУ — Институт среднего профессионального образования</title>
+  <meta name="theme-color" content="#0d563c">
+  <meta name="description" content="Учебный проект об Институте среднего профессионального образования СПбПУ: направления подготовки, возможности, расписание и полезные ссылки.">
+  <title>ИСПО СПбПУ — институт среднего профессионального образования</title>
   <style>
-    :root{--green:#176b45;--green2:#25865a;--mint:#e8f4ed;--pale:#f5faf6;--ink:#183126;--muted:#617269;--white:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--pale);line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-    header{background:#fff;border-bottom:1px solid #e1ece4;position:sticky;top:0;z-index:5}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;color:var(--green);font-size:18px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.06em}.links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}.links a:hover{color:var(--green2)}
-    .hero{background:linear-gradient(120deg,#145d3c,#27885a);color:white;padding:76px 0 82px}.hero .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.08;max-width:780px;margin:16px 0}.hero p{font-size:18px;max-width:680px;color:#e5f4e9}.button{display:inline-block;background:white;color:var(--green);padding:12px 20px;border-radius:9px;font-weight:700;margin-top:14px}
-    section{padding:58px 0}.section-title{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--green)}.lead{color:var(--muted);max-width:720px;margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:white;border:1px solid #e1ece4;border-radius:15px;padding:24px;box-shadow:0 5px 20px #174b3010}.card h3{margin:0 0 8px;color:var(--green)}.card p{margin:0;color:var(--muted)}.tag{display:inline-block;background:var(--mint);color:var(--green);padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:12px}
-    .placeholder{border:1px dashed #9bbba7;background:#f8fcf9;border-radius:12px;padding:18px;color:#63766a}.advantages{grid-template-columns:repeat(3,minmax(0,1fr))}.advantages .card{padding:20px}.number{font-size:28px;color:var(--green2);font-weight:800}
-    footer{background:#123f2b;color:#e7f2eb;padding:28px 0;font-size:13px}footer p{margin:4px 0;color:#c5d9cc}
-    @media(max-width:700px){.nav{align-items:flex-start;padding:15px 0;flex-direction:column}.links{gap:12px;font-size:13px}.hero{padding:55px 0}.grid,.advantages{grid-template-columns:1fr}section{padding:44px 0}}
+    :root{
+      --forest:#0d563c;--forest-2:#176b4b;--green:#23845b;--lime:#c8e8a4;
+      --mint:#eaf4ed;--paper:#f7faf7;--white:#fff;--ink:#172b22;--muted:#607168;
+      --line:#dce8df;--shadow:0 18px 48px rgba(13,86,60,.10);--radius:22px
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--lime),#55b987,var(--forest))}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,232,223,.85)}
+    .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.03em;color:var(--forest);font-size:18px;white-space:nowrap}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--forest);display:grid;place-items:center;color:#fff;font-size:14px;letter-spacing:-.05em;box-shadow:0 7px 18px #0d563c30}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;font-weight:750;margin-top:-3px}
+    .links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700;color:#42574b}
+    .links a{transition:color .2s}.links a:hover{color:var(--green)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:12px 17px;background:var(--forest);color:#fff;font-size:13px;font-weight:750;box-shadow:0 8px 18px #0d563c24;transition:transform .2s,background .2s}
+    .nav-cta:hover,.btn:hover{background:var(--green);transform:translateY(-2px)}
+    .menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;color:var(--forest);font-size:22px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b4d36 0%,#126b49 58%,#23865c 100%);color:#fff;padding:82px 0 90px}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+    .hero:before{width:570px;height:570px;right:-120px;top:-260px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06}
+    .hero:after{width:260px;height:260px;right:13%;bottom:-200px;box-shadow:0 0 0 38px #ffffff08}
+    .hero-inner{position:relative;z-index:1;max-width:820px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d9f0df;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--lime)}
+    h1{font-size:clamp(38px,6.6vw,72px);line-height:1.04;letter-spacing:-.055em;margin:23px 0 22px;max-width:820px}
+    .hero p{font-size:clamp(16px,2vw,19px);color:#e1f0e6;max-width:670px;margin:0 0 30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}.btn-light{background:#fff;color:var(--forest);box-shadow:none}.btn-light:hover{background:#eff8f1}.btn-outline{border:1px solid #ffffff65;background:#ffffff0d;color:#fff;box-shadow:none}.btn-outline:hover{background:#ffffff1a}
+    .hero-note{margin-top:42px;padding-top:22px;border-top:1px solid #ffffff35;color:#d4e9dc;font-size:12px;display:flex;gap:24px;flex-wrap:wrap}
+    .hero-note span{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;background:var(--lime);border-radius:50%}
+    section{padding:82px 0}.section-head{max-width:720px;margin-bottom:34px}.kicker{color:var(--green);font-size:11px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+    h2{font-size:clamp(29px,4.2vw,44px);line-height:1.12;letter-spacing:-.04em;color:var(--forest);margin:10px 0 13px}
+    .section-head p{margin:0;color:var(--muted);font-size:16px}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+    .about-copy,.about-panel{border-radius:var(--radius);padding:32px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .about-copy p{color:var(--muted);margin:0 0 15px}.about-copy p:last-child{margin-bottom:0}
+    .about-panel{background:var(--mint);display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+    .panel-label{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);font-weight:850}
+    .big-mark{font-size:clamp(46px,7vw,76px);font-weight:900;letter-spacing:-.08em;color:var(--forest);line-height:1;margin:24px 0 10px}
+    .about-panel p{color:#486354;margin:0;max-width:360px}
+    .adv-section{background:#edf5ef}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;min-height:210px;box-shadow:0 8px 28px #174b3008}
+    .feature-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--mint);color:var(--forest);font-size:21px;margin-bottom:22px}
+    .feature h3{margin:0 0 8px;color:var(--forest);font-size:17px;letter-spacing:-.02em}.feature p{margin:0;color:var(--muted);font-size:14px}
+    .programs-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.programs-top .section-head{margin:0}
+    .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .program{display:flex;align-items:flex-start;gap:13px;padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:15px;min-height:88px;transition:transform .2s,border .2s}
+    .program:hover{transform:translateY(-3px);border-color:#9fcab0}.program-code{font-size:11px;font-weight:850;color:var(--green);background:var(--mint);border-radius:8px;padding:5px 7px;white-space:nowrap;margin-top:1px}.program-name{font-size:13px;font-weight:750;line-height:1.4;color:#2c4437}
+    .link-band{background:var(--forest);color:#fff;padding:42px;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:28px}
+    .link-band h3{font-size:23px;letter-spacing:-.03em;margin:0 0 5px}.link-band p{margin:0;color:#d4e8db;font-size:14px}.link-band .btn{background:#fff;color:var(--forest);box-shadow:none;white-space:nowrap}
+    .resources{background:#f0f6f1}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .resource{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;min-height:225px;box-shadow:0 8px 28px #174b3008}
+    .resource .feature-icon{margin-bottom:18px}.resource h3{font-size:18px;color:var(--forest);margin:0 0 7px}.resource p{color:var(--muted);font-size:14px;margin:0 0 20px}.text-link{color:var(--green);font-weight:850;font-size:13px;margin-top:auto}.text-link:hover{text-decoration:underline}
+    .locations{display:grid;grid-template-columns:1fr 1fr;gap:16px}.location{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px}.location h3{margin:0 0 8px;color:var(--forest);font-size:17px}.location p{margin:0;color:var(--muted);font-size:14px}
+    .contact-strip{margin-top:22px;background:var(--mint);border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;gap:15px;align-items:center}.contact-strip strong{color:var(--forest)}.contact-strip a{font-size:13px;font-weight:800;color:var(--green)}
+    footer{background:#083d2b;color:#e5f1e9;padding:36px 0 25px}.footer-main{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}.footer-brand{font-size:17px;font-weight:850}.footer-main p{max-width:460px;color:#bdd4c5;font-size:12px;margin:8px 0}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#d4e7da}.footer-bottom{border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;color:#a9c5b4;font-size:11px}
+    @media(max-width:900px){.links{gap:14px}.nav-cta{display:none}.program-grid{grid-template-columns:repeat(2,1fr)}.cards,.resource-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.wrap{width:min(100% - 30px,1160px)}.nav{min-height:68px}.menu-btn{display:block}.links{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 14px 20px #123f2b12;flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:12px 3px;border-bottom:1px solid #edf2ee}.hero{padding:64px 0 58px}.hero-note{margin-top:30px;gap:12px;flex-direction:column}section{padding:60px 0}.about-grid,.locations{grid-template-columns:1fr}.about-copy,.about-panel{padding:24px}.cards,.resource-grid,.program-grid{grid-template-columns:1fr}.feature{min-height:0}.programs-top{align-items:flex-start;flex-direction:column}.link-band{padding:27px;align-items:flex-start;flex-direction:column}.footer-main{flex-direction:column}.contact-strip{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home">ИСПО СПбПУ<small>ИНСТИТУТ СПО</small></a><nav class="links"><a href="#about">Об институте</a><a href="#advantages">Преимущества</a><a href="#schedule">Расписание</a><a href="#teachers">Преподаватели</a><a href="#reviews">Отзывы</a></nav></div></header>
-<main id="home">
-  <div class="hero"><div class="wrap"><div class="eyebrow">Санкт-Петербургский политехнический университет</div><h1>Институт среднего профессионального образования</h1><p>Информация об обучении, преподавателях и студенческой жизни ИСПО СПбПУ — в одном месте.</p><a class="button" href="#about">Узнать больше</a></div></div>
-  <section id="about"><div class="wrap"><h2 class="section-title">Об институте</h2><p class="lead">Здесь будет размещена краткая информация об институте, направлениях подготовки и особенностях обучения.</p><div class="placeholder">Раздел находится в разработке. Проверенные сведения и материалы добавим после их подготовки.</div></div></section>
-  <section id="advantages" style="background:#edf6f0"><div class="wrap"><h2 class="section-title">Преимущества института</h2><p class="lead">Основные преимущества и возможности обучения.</p><div class="grid advantages"><article class="card"><div class="number">01</div><h3>Практическая подготовка</h3><p>Описание практических занятий и проектов будет добавлено.</p></article><article class="card"><div class="number">02</div><h3>Студенческая жизнь</h3><p>Информация о мероприятиях и активности студентов будет добавлена.</p></article><article class="card"><div class="number">03</div><h3>Возможности развития</h3><p>Подробности о возможностях обучения и развития будут добавлены.</p></article></div></div></section>
-  <section id="schedule"><div class="wrap"><h2 class="section-title">Расписание</h2><p class="lead">Актуальное расписание занятий.</p><div class="placeholder">Расписание пока не добавлено. Здесь появится ссылка или встроенный блок с актуальным расписанием.</div></div></section>
-  <section id="teachers" style="background:#edf6f0"><div class="wrap"><h2 class="section-title">Преподаватели</h2><p class="lead">Знакомство с преподавательским составом.</p><div class="placeholder">Карточки преподавателей с именами, дисциплинами и фотографиями будут добавлены после получения подтверждённых данных.</div></div></section>
-  <section id="reviews"><div class="wrap"><h2 class="section-title">Отзывы студентов</h2><p class="lead">Мнения и впечатления студентов об учёбе.</p><div class="placeholder">Отзывы пока не опубликованы. Раздел будет заполнен реальными отзывами.</div></div></section>
-</main>
-<footer><div class="wrap"><strong>ИСПО СПбПУ</strong><p>Институт среднего профессионального образования</p><p>Учебный проект. Информация будет дополняться.</p></div></footer>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="ИСПО СПбПУ — на главную"><span class="brand-mark">ИСПО</span><span>ИСПО СПбПУ<small>СРЕДНЕЕ ПРОФЕССИОНАЛЬНОЕ ОБРАЗОВАНИЕ</small></span></a>
+      <nav class="links" id="navLinks" aria-label="Основная навигация">
+        <a href="#about">Об институте</a><a href="#advantages">Возможности</a><a href="#programs">Специальности</a><a href="#students">Студентам</a><a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="https://college.spbstu.ru/" target="_blank" rel="noopener">Официальный сайт ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">Санкт-Петербургский политехнический университет Петра Великого</div>
+        <h1>Институт среднего профессионального образования</h1>
+        <p>Образование, профессиональные навыки и студенческая жизнь в одном из подразделений СПбПУ.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#programs">Смотреть специальности <span>→</span></a>
+          <a class="btn btn-outline" href="https://college.spbstu.ru/" target="_blank" rel="noopener">Перейти на сайт ИСПО ↗</a>
+        </div>
+        <div class="hero-note"><span><i class="dot"></i> Санкт-Петербург</span><span><i class="dot"></i> Колледж в структуре СПбПУ</span><span><i class="dot"></i> Очная и заочная формы обучения</span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Знакомство с ИСПО</div><h2>Профессиональное образование в структуре университета</h2><p>ИСПО — структурное подразделение Санкт-Петербургского политехнического университета Петра Великого, реализующее программы среднего профессионального образования.</p></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>Институт среднего профессионального образования ведёт историю как часть образовательной системы Политехнического университета. В 2012 году ИСПО стало структурным подразделением СПбПУ.</p>
+            <p>Обучение охватывает технические, информационные, экономические и сервисные направления. Для студентов предусмотрены очная и заочная формы обучения по отдельным специальностям.</p>
+            <p>Подробная информация о структуре института, образовательных программах и правилах обучения размещена на официальном сайте.</p>
+          </div>
+          <div class="about-panel">
+            <div><div class="panel-label">ИСПО СПбПУ</div><div class="big-mark">СПО<span style="color:#65a77b">.</span></div><p>Подготовка специалистов среднего звена и квалифицированных рабочих для разных сфер деятельности.</p></div>
+            <a class="text-link" href="https://college.spbstu.ru/institut_srednego_professionalnogo_obrazovaniya/" target="_blank" rel="noopener">История и сведения об институте ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="adv-section" id="advantages">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Образовательная среда</div><h2>Возможности обучения</h2><p>На официальном сайте ИСПО отмечены образовательные и инфраструктурные ресурсы института и университета.</p></div>
+        <div class="cards">
+          <article class="feature"><div class="feature-icon">⌘</div><h3>Практическая подготовка</h3><p>Лабораторные и практические занятия по ряду дисциплин проходят с использованием лабораторий институтов высших школ СПбПУ.</p></article>
+          <article class="feature"><div class="feature-icon">▦</div><h3>Учебная инфраструктура</h3><p>В числе ресурсов ИСПО — компьютерные классы, учебные лаборатории, мультимедийные кабинеты и библиотека.</p></article>
+          <article class="feature"><div class="feature-icon">↗</div><h3>Связь с университетом</h3><p>Выпускники могут продолжить обучение по профильным направлениям высшего образования в СПбПУ при прохождении установленных вступительных испытаний.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="wrap">
+        <div class="programs-top">
+          <div class="section-head"><div class="kicker">Выбор профессии</div><h2>Направления подготовки</h2><p>Специальности, представленные на официальной странице ИСПО. Актуальные сроки обучения и условия приёма смотрите на сайте института.</p></div>
+          <a class="text-link" href="https://college.spbstu.ru/napravleniya_podgotovki/" target="_blank" rel="noopener">Все направления и квалификации ↗</a>
+        </div>
+        <div class="program-grid">
+          <article class="program"><span class="program-code">09.02.01</span><span class="program-name">Компьютерные системы и комплексы</span></article>
+          <article class="program"><span class="program-code">09.02.09</span><span class="program-name">Веб-разработка</span></article>
+          <article class="program"><span class="program-code">09.02.11</span><span class="program-name">Разработка и управление программным обеспечением</span></article>
+          <article class="program"><span class="program-code">09.02.12</span><span class="program-name">Техническая эксплуатация и сопровождение информационных систем</span></article>
+          <article class="program"><span class="program-code">13.02.12</span><span class="program-name">Электрические станции, сети, их релейная защита и автоматизация</span></article>
+          <article class="program"><span class="program-code">15.02.06</span><span class="program-name">Монтаж, техническая эксплуатация и ремонт холодильного оборудования</span></article>
+          <article class="program"><span class="program-code">15.02.10</span><span class="program-name">Мехатроника и робототехника</span></article>
+          <article class="program"><span class="program-code">27.02.06</span><span class="program-name">Метрологический контроль средств измерений</span></article>
+          <article class="program"><span class="program-code">38.02.01</span><span class="program-name">Экономика и бухгалтерский учёт</span></article>
+          <article class="program"><span class="program-code">38.02.03</span><span class="program-name">Операционная деятельность в логистике</span></article>
+          <article class="program"><span class="program-code">43.02.15</span><span class="program-name">Поварское и кондитерское дело</span></article>
+          <article class="program"><span class="program-code">43.02.16</span><span class="program-name">Туризм и гостеприимство</span></article>
+        </div>
+        <div class="link-band"><div><h3>Планируете поступление?</h3><p>Проверьте правила приёма, сроки подачи документов и план набора на официальном сайте.</p></div><a class="btn" href="https://college.spbstu.ru/" target="_blank" rel="noopener">Информация для поступающих ↗</a></div>
+      </div>
+    </section>
+
+    <section class="resources" id="students">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Полезные разделы</div><h2>Студентам и преподавателям</h2><p>Быстрый доступ к официальным информационным разделам ИСПО.</p></div>
+        <div class="resource-grid">
+          <article class="resource"><div class="feature-icon">▤</div><h3>Расписание занятий</h3><p>Переход к странице расписания учебных занятий института.</p><a class="text-link" href="https://college.spbstu.ru/raspisanie_uchebnyh_zanyatiy/" target="_blank" rel="noopener">Открыть расписание ↗</a></article>
+          <article class="resource"><div class="feature-icon">♙</div><h3>Преподаватели и сотрудники</h3><p>Официальный каталог персоналий ИСПО с информацией о сотрудниках.</p><a class="text-link" href="https://college.spbstu.ru/person/" target="_blank" rel="noopener">Смотреть каталог ↗</a></article>
+          <article class="resource"><div class="feature-icon">✦</div><h3>Отзывы</h3><p>Раздел отзывов на официальном сайте института.</p><a class="text-link" href="https://college.spbstu.ru/reviews/" target="_blank" rel="noopener">Перейти к отзывам ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Как найти ИСПО</div><h2>Адреса учебных корпусов</h2><p>На официальном сайте института указаны следующие адреса в Санкт-Петербурге.</p></div>
+        <div class="locations">
+          <article class="location"><h3>Учебный корпус на проспекте Энгельса</h3><p>Санкт-Петербург, проспект Энгельса, дом 23</p></article>
+          <article class="location"><h3>Учебный корпус на Приморском проспекте</h3><p>Санкт-Петербург, Приморский проспект, дом 63</p></article>
+        </div>
+        <div class="contact-strip"><strong>Полная контактная информация и обращения</strong><a href="https://college.spbstu.ru/" target="_blank" rel="noopener">Официальный сайт ИСПО ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <div><div class="footer-brand">ИСПО СПбПУ</div><p>Институт среднего профессионального образования Санкт-Петербургского политехнического университета Петра Великого.</p></div>
+        <div class="footer-links"><a href="#about">Об институте</a><a href="#programs">Специальности</a><a href="#students">Полезные разделы</a><a href="#contacts">Адреса</a><a href="https://college.spbstu.ru/" target="_blank" rel="noopener">Официальный сайт ↗</a></div>
+      </div>
+      <div class="footer-bottom">Самостоятельный учебный проект. Не является официальным сайтом СПбПУ. Сведения и ссылки приведены по материалам официального сайта ИСПО.</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+  </script>
 </body>
 </html>
+
